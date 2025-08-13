@@ -1,6 +1,9 @@
 from fastapi import FastAPI, APIRouter
+
 from app.core.database import engine, database, metadata
-from app.api.orders import router as order_router
+from app.router.product import router as product_router
+from app.router.order import router as order_router
+
 
 # Create tables
 metadata.create_all(engine)
@@ -24,6 +27,7 @@ def health_check():
     return {"message": "Healthy..."}
 
 # # Include routes
+api_router.include_router(product_router, tags=["Products"])
 api_router.include_router(order_router, tags=["Orders"])
 
 app.include_router(api_router)

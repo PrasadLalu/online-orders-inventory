@@ -2,6 +2,7 @@ from enum import Enum
 from typing import Optional
 from pydantic import BaseModel, conint
 
+
 class OrderStatus(str, Enum):
     PENDING = "pending"
     SHIPPED = "shipped"

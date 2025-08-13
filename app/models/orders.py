@@ -3,6 +3,7 @@ from sqlalchemy import Table, Column, Integer, DateTime, Enum, func
 from app.core.database import metadata
 from app.schemas.order import OrderStatus
 
+
 orders = Table(
     "orders",
     metadata,
